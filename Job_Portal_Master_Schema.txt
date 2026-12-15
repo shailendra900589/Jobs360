@@ -1,0 +1,344 @@
+JOB PORTAL MASTER SCHEMA
+India-first hiring marketplace | Product, data, API and UI blueprint
+Research snapshot: 21 November 2026 | Specification v1.0
+
+01. PRODUCT SCOPE
+
+Build an original hiring marketplace for frontline, skilled, and professional jobs. One account can be both a job seeker and a member of one or more hiring organizations. Recruiters hire for a company or act as an agency with explicit authorization from a client. Candidates can use a structured profile with an optional resume for supported jobs, or a resume-led application for professional roles.
+
+Core promise: See the real terms of the job, find out whether it fits your commute and schedule, and know what happens after you apply.
+
+Market entry assumption: Launch in one city with two or three categories where employers can supply active vacancies and respond to applicants. Support the broader taxonomy from day one. English and Hindi are launch languages. India, INR and an Asia/Kolkata display default are initial configuration. Brand name is open. All layouts, copy and assets require original design.
+
+02. COMPETITOR RESEARCH AND PRODUCT DECISIONS
+
+Public product pages and app-store information were used. Logged-in, paid, region-specific and experimental experiences were not independently tested. The features below reflect public descriptions at the time of review.
+
+Platform   | Publicly documented strengths                           | Product decision
+Naukri     | Resume sourcing, advanced recruiter filters, CV         | Adopt structured talent profiles, saved searches,
+           | recommendations and outreach [1][2]. Candidate job      | alerts, application activity and consent-based
+           | alerts, filters and application tracking [3][4].         | recruiter discovery. Keep the local apply flow short.
+Job Hai    | Local discovery, verified jobs and direct HR contact    | Use locality-first results, short applications,
+           | [5]. Recruiter applicant review, recommendations,       | consent-based contact, recruiter review and invites.
+           | shortlisting and interview invites [6]. Its FAQ          | Offer a separate opt-in talent search with scoped
+           | describes job-linked candidate lists and recommendations.| visibility and outreach limits.
+WorkIndia  | Direct HR contact and local/part-time jobs [7]. Employer | Use phone-first flows, rapid job drafts, wage and
+           | workflow includes vacancies, address, salary and         | qualification fields, walk-ins and role/city-based
+           | requirements. Candidate search offers role, city,       | recruiter discovery. Give candidates their own
+           | and active/new sorting [8][9][10].                       | availability controls and contact preferences.
+
+The differentiation below is a product hypothesis. Validate it through interviews and pilot cohorts. Competitor public materials cannot establish whether a feature is absent across every plan or app version.
+
+03. ORIGINAL DIFFERENTIATORS
+
+D1. Job Terms Card. Display fixed pay range, pay period, quoted basis (gross, take-home estimate, or unspecified), incentive separately, shift slots, weekly offs, location, travel expectations and employment type. Show whether listed pay is employer-declared. Freeze the job version on apply. Material changes generate a visible before/after notice and let the candidate reconnect or withdraw. Record the acknowledgement separately from the application state.
+
+D2. Commute & Shift Fit. Compare a worksite with the candidate's selected starting locality, shift window, available workdays and approximate commute range. MVP uses locality/distance with a clear estimate label. An optional directions provider can add mode, ETA and transit availability later. Keep precise home coordinates out of employer views and search indexes.
+
+D3. Hiring Activity & Freshness. Publish time of last employer reconfirmation, open vacancy status and response metrics once a minimum sample is reached. Ask recruiters to reconfirm on a configurable schedule and pause stale listings. Show a timestamp for candidate-visible actions. Keep employer notes private.
+
+D4. Interview & Walk-in Pass. Offer capacity-controlled slots with venue, landmark, contact instructions, accessibility details, cancellation and reminders. Candidates can check in using a short-lived signed code or staffed fallback. Track no-show and reschedule without penalizing candidates automatically.
+
+D5. Candidate-controlled contact. Candidate chooses visibility and outreach windows, and can authorize an expiring contact channel for a company/job. Use platform chat at launch. Add masked calling through a provider with quotas and explicit disclosure. Revoke future access immediately when consent is withdrawn, and audit access.
+
+D6. Job Fit Explanation. Display job-related reasons such as skill match, pay range overlap and selected locality. Show unknown information. Let candidates change preferences. Require human decisions for rejection and enforce role-related screening. Avoid sensitive/proxy attributes in scoring and employment decisions.
+
+D7. Two apply paths. For frontline roles, use a short structured profile and optional resume. For professional roles, support chosen resume, employment history, portfolio and screening answers. A common application timeline works across both paths.
+
+D8. Bulk hiring with candidate safeguards. Multi-site campaigns, per-site openings and interview capacity, recruiter assignments, deduplicated invitations, contact caps and funnel reporting. Templates copy editable job details. A new published job goes through verification independently.
+
+04. ROLES AND PERMISSION MODEL
+
+Visitor: public jobs, company pages, discovery, safety and help.
+Candidate: own profile, resumes, preferences, visibility, applications, messages, invites, alerts, reports and privacy requests.
+Org Owner: manage organization, membership, roles, verification and billing. A transfer requires explicit acceptance by the new owner.
+Recruiter: create jobs, review applicants and source opted-in candidates, scoped by organization and job assignments.
+Hiring Manager: review applicants and make permitted stage decisions for assigned jobs, approve offers if granted.
+Interviewer: see assigned interviews and minimal necessary profile fields, submit feedback. No talent search or billing.
+Agency Recruiter: acts within agency org and an active client grant with role, company and date scope. Brand listings disclose the actual employer where applicable.
+Billing Manager: invoices, orders, subscriptions, refunds according to policy. No candidate data access by default.
+Moderator: reports, verification and job moderation within assigned queues. Redact candidate details by default.
+Support: ticket-based minimal access without impersonation by default.
+Platform Admin: restricted operational controls, MFA, reasoned and audited sensitive overrides.
+
+Permission gates: authenticated identity + role + resource scope + permitted state + contact consent if applicable. Deny by default. Candidate records are global and private. An application or granted outreach creates limited access for its organization. Agency grants never expose another client's candidates. A verified org, billing entitlement and job approval are independent prerequisites where applicable. Log sensitive reads, exports, overrides, contact retrieval and membership changes.
+
+05. FEATURE MAP AND SCREENS
+
+Public web
+- Home with role and location search, role categories, verified employer entry and city discovery.
+- Search results with keyword, radius, locality, work mode, actual fixed salary, pay period, experience, employment type, shift, freshness, verification and resume-required filters.
+- Job detail with Terms Card, worksite summary, apply flow, employer identity, hiring freshness, related jobs, abuse report and share.
+- Company profile with verified identity scope, branches, active roles, company overview and hiring metrics when eligible.
+- City/category/locality landings, career help, recruiter landing, pricing, FAQ, support, privacy and accessibility.
+
+Candidate mobile and web
+- Phone OTP or email, language selection, locality, desired roles, experience level, availability and privacy settings. Skip optional steps.
+- Home and recommendations, saved jobs, recent searches, custom alerts with frequency, blocked employers and companies followed (later).
+- Profile, skills, languages, experience, education, certificates, resume builder and multiple resumes. Parsing suggests editable fields and requires confirmation.
+- Job comparison across up to three roles, apply review, optional screening, confirmation and application timeline.
+- Inbox and invite requests, interview calendar, booking, reschedule, walk-in pass, offer review, help, scam report, export and account deletion.
+- Empty, loading, stale listing, blocked, offline and permission-denied states. Never show application submitted before server confirmation.
+
+Employer web
+- Org or agency setup, verification, branches, client grants, team invitations and seat management.
+- Dashboard with active jobs, applications requiring action, upcoming interviews, remaining quota and aging pipeline.
+- Job wizard: job family and mode, locations and vacancies, compensation and shifts, criteria, screening, application options, preview, approval and publish.
+- Jobs table and details with pause/reopen/close, version history, duplicates, templates, and permitted campaign creation.
+- Applicant inbox, list and pipeline board, deduped bulk actions, evaluation notes, saved talent searches, invitations and action history.
+- Interview slots/panels, confirmation, no-show/reschedule, feedback, offer preparation and approvals, accepted/started substates.
+- Plans, credits, invoices, payments, job promotions, usage, branch analytics, export jobs and integration webhooks.
+
+Admin and support
+- Verification and manual appeals queues, suspicious duplicate jobs, reported job/contact, abuse controls, provider failures and account enforcement.
+- Taxonomies and synonym dictionaries, cities/localities, translation review, content pages and feature flags.
+- Billing investigations, refund review, usage and audit logs. Account export/deletion work queue and retention controls.
+- Marketplace funnel by cohort, source, role, city and employer. Back-office interventions record actor and reason.
+
+06. WORKFLOWS AND STATE MACHINES
+
+Job lifecycle: DRAFT -> IN_REVIEW -> PUBLISHED. IN_REVIEW -> CHANGES_REQUESTED -> DRAFT; IN_REVIEW -> REJECTED. PUBLISHED -> PAUSED | FILLED | CLOSED | EXPIRED. PAUSED -> IN_REVIEW or PUBLISHED if prerequisites still hold. Admin may SUSPEND and later reinstate through review. Locked jobs accept no applications. Reopening terminal jobs creates a new listing linked to original. Publish a revised version atomically after approval. A material change may unpublish the prior version if continuing to display it would mislead. Suggested expiry 30 days, configurable. Check applicable plan eligibility and caps at publish and apply.
+
+Application: SUBMITTED -> IN_REVIEW -> SHORTLISTED -> INTERVIEW -> OFFERED -> ACCEPTED -> HIRED. Hiring paths can skip optional intermediate stages via authorized audited actions. Rejection is allowed from open pre-hire states, and candidate withdrawal from pre-hire states with actor and reason category recorded. Declined offer ends the current application unless the recruiter explicitly reopens according to policy. Hire means start confirmed or otherwise explicitly recorded with actor and evidence. Use candidate-visible status mapping for private recruiter stages. Keep withdrawn applications in history and disallow duplicate applications to the same listing by default.
+
+Interview: REQUESTED or SCHEDULED -> CONFIRMED -> COMPLETED | NO_SHOW | CANCELLED. Reschedule creates a replacement booking and frees old capacity in one transaction. Store start/end UTC plus timezone for display. Lock slot allocation and bound capacity.
+
+Offer: DRAFT -> PENDING_APPROVAL -> SENT -> ACCEPTED | DECLINED | EXPIRED | REVOKED. Store immutable version for each issued offer. Acceptance requires current unexpired version. Status change and notification outbox commit together. Offers are separate from verified employment outcomes.
+
+Org verification: UNVERIFIED -> UNDER_REVIEW -> VERIFIED | NEEDS_INFO | REJECTED; VERIFIED -> EXPIRED | REVOKED. Record method, scope and expiry. Display what was verified. Block fees demanded by recruiters for applications, interviews or joining under marketplace policy. Provide abuse reporting and appeals.
+
+07. DATABASE AND ER SCHEMA
+
+PostgreSQL source of truth. UUID primary keys unless stated. Standard created_at and updated_at for mutable records. UTC timestamptz. NOT NULL unless specified optional or the state permits absence. FK targets are table names below. Use restrictive deletes for audit and financial rows. Apply documented retention/anonymization instead of cascading sensitive history. Store salary period and pay basis separately, currency ISO 4217, money as integer minor units, durations and experience as integers with unit suffixes. Validate min <= max, positive vacancies, expiry > publish time and valid ranges. UQ denotes unique key. IDs in signed routes are opaque and never substitute for authorization.
+
+Identity, geography and taxonomy
+users(id, status, locale, last_login_at nullable)
+user_identities(id, user_id FK, type, normalized_lookup_hash, encrypted_value, verified_at nullable; UQ(type, normalized_lookup_hash))
+auth_challenges(id, identity_lookup_hash, secret_hash, expires_at, attempts, consumed_at nullable)
+sessions(id, user_id FK, refresh_hash, family_id, expires_at, revoked_at nullable)
+policy_versions(id, purpose, version, text_url, effective_at; UQ(purpose, version))
+consent_events(id, user_id FK, purpose, action, policy_version_id FK, scope_json, occurred_at)
+privacy_requests(id, user_id FK, request_type, status, due_at, resolved_at nullable)
+cities(id, country_code, state_code, name, slug; UQ(country_code,state_code,slug))
+localities(id, city_id FK, name, slug, centroid geography(Point,4326), aliases; UQ(city_id,slug))
+job_families(id, parent_id nullable self FK, slug UQ, label_key)
+role_titles(id, family_id FK, slug UQ, label_key, active)
+skills(id, normalized_name UQ, label_key, active)
+taxonomy_synonyms(id, entity_type, entity_id, locale, term; validate canonical reference)
+languages(code PK, label)
+
+Candidate
+candidate_profiles(user_id PK/FK users, display_name, headline, summary, years_equivalent_months, current_city_id FK nullable, discoverability, profile_revision)
+candidate_preferences(user_id PK/FK candidate_profiles, start_locality_id FK nullable, max_commute_minutes nullable, salary_floor_minor nullable, salary_period nullable, availability_date nullable, shift_preferences, work_modes, employment_types, outreach_enabled, outreach_window, locale)
+candidate_desired_roles(candidate_id FK, role_id FK; PK both)
+candidate_preferred_cities(candidate_id FK, city_id FK; PK both)
+candidate_skills(candidate_id FK, skill_id FK, months nullable, self_reported; PK both)
+candidate_languages(candidate_id FK, language_code FK, proficiency; PK both)
+candidate_experience(id, candidate_id FK, employer_text, role_text, start_date, end_date nullable, summary)
+candidate_education(id, candidate_id FK, level, institution, qualification, completion_year nullable)
+candidate_credentials(id, candidate_id FK, type, issuer, issued_at, expires_at nullable, artifact_id FK nullable, verification_status)
+files(id, owner_user_id FK, org_id FK nullable, object_key UQ, mime_type, size_bytes, sha256, scan_status, retention_until nullable)
+resumes(id, candidate_id FK, file_id FK nullable, label, source_type, parsed_fields_json nullable, version, archived_at nullable; generated resumes must ultimately reference an authorized file before download)
+blocked_orgs(candidate_id FK, org_id FK; PK both)
+saved_jobs(candidate_id FK, job_id FK, saved_at; PK both)
+saved_searches(id, owner_user_id FK, org_id FK nullable, purpose, filters_json, frequency, enabled, last_run_at nullable)
+
+Employer and jobs
+organizations(id, type, legal_name, display_name, slug UQ, status, website nullable, logo_file_id FK nullable)
+org_memberships(id, org_id FK, user_id FK, status, invited_by FK nullable; UQ(org_id,user_id))
+membership_roles(membership_id FK, role; PK both)
+branches(id, org_id FK, city_id FK, locality_id FK nullable, label, address_private, public_landmark, worksite geography(Point,4326) nullable, active)
+agency_grants(id, agency_org_id FK, client_org_id FK, scope_json, approved_by FK, expires_at, revoked_at nullable; agency and client differ)
+verification_cases(id, org_id FK, type, status, reviewed_by FK nullable, approved_at nullable, expires_at nullable, reason_code nullable)
+verification_documents(case_id FK, file_id FK, document_type; PK(case_id,file_id))
+campaigns(id, org_id FK, name, starts_at, ends_at nullable, status)
+jobs(id, org_id FK, hiring_org_id FK, agency_grant_id FK nullable, campaign_id FK nullable, creator_id FK, public_slug UQ, status, live_version_id nullable, copied_from_job_id self FK nullable, first_published_at nullable, expires_at nullable, last_reconfirmed_at nullable, lock_version)
+job_versions(id, job_id FK, version_no, role_id FK, title, description, work_mode, employment_type, min_exp_months, max_exp_months nullable, min_qualification nullable, fixed_pay_min_minor nullable, fixed_pay_max_minor nullable, pay_period nullable, pay_basis, currency, incentive_details nullable, shift_details, weekly_offs, openings, apply_mode, screening_required, published_at nullable; UQ(job_id,version_no))
+job_sites(id, job_version_id FK, branch_id FK, openings, public_location_override nullable; UQ(job_version_id,branch_id))
+job_skills(job_version_id FK, skill_id FK, requirement; PK both)
+job_language_requirements(job_version_id FK, language_code FK, proficiency; PK both)
+screening_questions(id, job_version_id FK, label, kind, options_json nullable, required, position; UQ(job_version_id,position))
+job_assignments(job_id FK, membership_id FK, assignment_role; PK all)
+job_state_events(id, job_id FK, actor_user_id FK nullable, from_state, to_state, reason_code, occurred_at)
+
+Applications, contact and hiring
+applications(id, job_id FK, applied_job_version_id FK, site_id FK nullable, candidate_id FK, resume_id FK nullable, profile_snapshot_json, status, submitted_at, version; UQ(job_id,candidate_id))
+application_answers(application_id FK, question_id FK, answer_json; PK both)
+application_events(id, application_id FK, actor_user_id FK nullable, from_state, to_state, public_status, reason_code nullable, occurred_at)
+terms_acknowledgements(application_id FK, job_version_id FK, decision, decided_at; PK both)
+recruiter_notes(id, application_id FK, author_membership_id FK, body, visibility)
+interview_slots(id, job_id FK, site_id FK nullable, start_at, end_at, timezone, capacity, mode, private_instructions, status)
+interview_bookings(id, slot_id FK, application_id FK, status, replaces_booking_id nullable FK, checkin_at nullable)
+interview_panel(booking_id FK, membership_id FK; PK both)
+interview_feedback(id, booking_id FK, membership_id FK, ratings_json, comments; UQ(booking_id,membership_id))
+offers(id, application_id FK, version_no, status, compensation_json, effective_start_date, expires_at, file_id FK nullable; UQ(application_id,version_no))
+sourcing_invites(id, org_id FK, recruiter_id FK, candidate_id FK, job_id FK, status, expires_at; at most one active invitation per candidate/job)
+contact_grants(id, candidate_id FK, org_id FK, application_id FK nullable, sourcing_invite_id FK nullable, channel, issued_at, expires_at, revoked_at nullable)
+contact_events(id, grant_id FK, actor_user_id FK, event_type, provider_ref nullable, occurred_at)
+conversations(id, org_id FK, application_id FK nullable, sourcing_invite_id FK nullable; exactly one context, unique per context)
+conversation_members(conversation_id FK, user_id FK, last_read_at nullable; PK both)
+messages(id, conversation_id FK, sender_user_id FK, client_message_id, body, attachment_id FK nullable, moderation_state, sent_at; UQ(conversation_id,sender_user_id,client_message_id))
+
+Money, safety and operations
+plans(id, code UQ, label, status)
+plan_versions(id, plan_id FK, version, price_minor, currency, interval, entitlements_json; UQ(plan_id,version))
+subscriptions(id, org_id FK, plan_version_id FK, state, starts_at, ends_at, provider_ref nullable)
+orders(id, org_id FK, type, amount_minor, currency, status, provider_order_id UQ nullable)
+payments(id, order_id FK, provider_payment_id UQ, amount_minor, currency, state, captured_at nullable)
+refunds(id, payment_id FK, provider_ref UQ, amount_minor, state)
+invoices(id, order_id FK, invoice_number UQ, breakdown_json, issued_at, file_id FK nullable)
+credit_ledger(id, org_id FK, credit_type, delta, source_type, source_id, idempotency_key; UQ(org_id,idempotency_key))
+promotions(id, job_id FK, order_id FK, starts_at, ends_at, status)
+notification_preferences(user_id FK, event_group, channel, enabled, quiet_hours; PK first three)
+notifications(id, user_id FK, event_type, channel, template_version, dedupe_key UQ, state, sent_at nullable)
+reports(id, reporter_id FK nullable, target_type, target_id, reason_code, details, status)
+moderation_actions(id, report_id FK nullable, target_type, target_id, staff_id FK, decision, reason_code, occurred_at)
+support_tickets(id, requester_id FK, category, status, assignee_id FK nullable, body)
+audit_events(id, actor_user_id FK nullable, org_id FK nullable, resource_type, resource_id, action, reason, request_id, occurred_at)
+outbox_events(id, aggregate_type, aggregate_id, type, schema_version, payload, occurred_at, processed_at nullable)
+webhook_receipts(id, source, external_event_id, received_at, processing_state; UQ(source,external_event_id))
+idempotency_records(actor_id, operation, key, request_hash, result_ref, expires_at; PK first three)
+
+Critical relational rules and indexes
+- Composite FKs ensure live_version, applied_version and sites belong to the job. Answers must belong to the applied version. Terms acknowledgement must belong to the application job. Enforce same-org assignment, branch and campaign references through composite FKs or transactional guards where agency grants apply.
+- One active interview booking per application and slot. Count capacity with a slot lock and active-state query. Offer version changes optimistic-lock the parent application.
+- Applications indexes (job_id,status,submitted_at DESC), (candidate_id,submitted_at DESC). Jobs indexes (status,expires_at), (org_id,status), (hiring_org_id,status). Contacts index (candidate_id,org_id,expires_at). GiST spatial indexes for geographic worksite/locality. GIN full-text index for searchable normalized job fields. Audit index (org_id,occurred_at DESC). Index FKs used for authorization and joins.
+- Publish, apply, charge credits, schedule, accept offers and commit payments transactionally with outbox. Credit debits use org-level serialization or locked balances. Webhook receipts dedupe before applying effects. Search, email and alerts tolerate retries and out-of-order events using resource version. Recheck current job visibility in the apply endpoint.
+- Webhooks, audits, exports and polymorphic references validate target types and tenant ownership. Use separate retention policies for applicant snapshots, attachments, messaging, billing and audits.
+
+08. API CONTRACT MAP
+
+REST /api/v1; web session with secure cookies and CSRF, mobile token rotation with secure storage. OpenAPI required. UTC ISO-8601 timestamps, locale-independent enums, and cursor pagination. Errors include code, public message, field_errors, request_id. Use 409 for stale/conflicting writes, 422 for field validation, 429 for throttling and consistent scoped 404 for inaccessible resources where appropriate. Idempotency-Key on important create/financial operations. Validate same key with same payload. Last-write-sensitive updates require version or If-Match.
+
+Public:
+GET /jobs?query=&city=&locality=&radius_km=&role=&shift=&employment_type=&work_mode=&salary_min_minor=&salary_period=&cursor=
+GET /jobs/{slug}; GET /companies/{slug}; GET /taxonomy/roles; GET /locations/suggest?q=
+Auth and account:
+POST /auth/otp/start; POST /auth/otp/verify; POST /auth/refresh; POST /auth/logout
+GET/PATCH /me; GET/PATCH /me/preferences; POST /me/privacy-requests
+Candidate profile and hiring:
+GET/PATCH /me/candidate-profile; POST /me/resumes; PATCH/DELETE /me/resumes/{id}
+PUT/DELETE /me/saved-jobs/{job_id}; GET/POST /me/job-alerts; PATCH/DELETE /me/job-alerts/{id}
+POST /jobs/{id}/applications; GET /me/applications; GET /me/applications/{id}
+POST /me/applications/{id}/withdraw; POST /me/applications/{id}/terms-response
+GET /me/recommendations; GET /me/invites; POST /me/invites/{id}/respond
+POST /interview-slots/{id}/book; POST /interviews/{id}/reschedule; POST /interviews/{id}/cancel
+GET /me/offers; POST /offers/{id}/respond; POST /me/contact-grants; DELETE /me/contact-grants/{id}
+Employer:
+POST /organizations; GET/PATCH /organizations/{org_id}; POST /organizations/{org_id}/verification-cases
+GET/POST /organizations/{org_id}/members; PATCH/DELETE /organizations/{org_id}/members/{id}
+GET/POST /organizations/{org_id}/branches; GET/POST /organizations/{org_id}/campaigns
+GET/POST /organizations/{org_id}/jobs; PATCH /organizations/{org_id}/jobs/{id}/draft
+POST /organizations/{org_id}/jobs/{id}/transition; GET /organizations/{org_id}/jobs/{id}/applications
+POST /organizations/{org_id}/applications/{id}/transition; POST /organizations/{org_id}/applications/{id}/notes
+GET /organizations/{org_id}/talent?role=&skill=&city=&availability=&cursor=
+POST /organizations/{org_id}/sourcing-invites; POST /organizations/{org_id}/interview-slots
+POST /organizations/{org_id}/interviews/{id}/feedback; POST /organizations/{org_id}/offers
+POST /organizations/{org_id}/offers/{id}/transition; GET /organizations/{org_id}/analytics
+Shared and operations:
+GET /conversations; GET/POST /conversations/{id}/messages
+GET /notifications; POST /notifications/{id}/read; POST /reports; POST /support/tickets
+GET /plans; POST /organizations/{org_id}/orders; GET /organizations/{org_id}/invoices
+POST /webhooks/payment/{provider}; POST /webhooks/communications/{provider}
+GET /admin/verification-cases; POST /admin/verification-cases/{id}/decision
+GET /admin/reports; POST /admin/reports/{id}/decision; GET /admin/audit-events
+
+Application create example:
+request = { "job_version_id": "<uuid>", "site_id": "<uuid>", "resume_id": null, "answers": [] }
+response 201 = { "id": "<uuid>", "status": "SUBMITTED", "job_version_id": "<uuid>", "submitted_at": "<UTC timestamp>" }
+If the posting changed, return 409 JOB_VERSION_CHANGED so UI reloads terms. If filled/expired, return 409 JOB_NOT_OPEN and preserve local answers. Retry returns original application via idempotency record. A separate uniqueness check protects against duplicate creation through different clients.
+
+09. SEARCH, MATCHING AND DISTRIBUTION
+
+Search: filter eligible active jobs before scoring. Maintain bilingual aliases and transliteration, e.g. "टेलीकॉलर", "telecaller", "calling job". Normalize locations to city/locality entities. Handle nearby locality fallback transparently. Use full-text/trigram plus spatial filters in MVP. Migrate to OpenSearch with an agreed latency or scale trigger. Curate and test the synonym list per locale.
+
+Ranking v1 proposal: relevance 35%, skills 20%, locality/commute 15%, pay overlap 10%, shift/availability 10%, freshness/response reliability 10%. Apply weights only where usable signals exist and normalize over available features. Show top explanations and missing facts. Users can sort by freshness, distance or fixed pay. Display sponsored placements with explicit label and relevant filters. Opt-in candidates only for sourcing, contact hidden by default. No blanket export. Remove revoked candidates from discovery promptly and gate access against live permissions.
+
+SEO: server-render public job and company pages; stable canonicals; city/category pages with meaningful active inventory and original content. Include JobPosting JSON-LD only on eligible individual job pages with visible matching fields. Map datePosted, validThrough, hiringOrganization, employmentType and appropriate physical or remote location attributes. Only publish salaries in schema when displayed in page content and represent the actual pay basis accurately. Expired pages block apply and remove markup or return 404/410 according to retention/discovery policy. Maintain sitemap coverage and authorized Google Indexing API notifications for eligible URLs [11][12]. Exclude inboxes, resumés, account pages and low-value filter permutations from indexing.
+
+10. UI DESIGN SYSTEM
+
+Original visual direction: warm off-white canvas, evergreen action color, clear salary typography and compact job cards. A job card starts with title and pay, then locality and shift, then a verification/freshness label when available. Use one primary action per surface. Candidate mobile navigation: Discover / Saved / Activity / Inbox / Profile. Recruiter desktop navigation: Overview / Jobs / Applicants / Talent / Interviews / Team / Billing. Show recruiter board and table views with shared filters.
+
+Token                  Light HEX     Dark HEX      Usage
+Canvas                 #F7F9F6       #111A15       Page background
+Surface                #FFFFFF       #17231C       Cards and panels
+Surface alternate      #EDF4EF       #223128       Selected or split pane
+Text strong            #16261D       #ECF6EF       Headlines, body, numbers
+Text secondary         #405548       #B3C8B9       Secondary labels
+Border decorative      #D6E1D8       #3C5144       Nonessential dividers
+Control boundary       #657B6C       #8BA995       Essential input outlines
+Primary                #14604B       #86DFB6       Main actions/interactive text
+On primary             #FFFFFF       #10271D       CTA text
+Focus                  #245FCC       #9EBBFF       Focus outline
+Highlight surface      #FFF0D2       #3A2D18       Pay or attention chips
+Highlight text         #744607       #FFD68A       Highlight labels
+Success surface/text   #DFF5E7/#174E34  #1E382A/#9AE6B4  Confirmed
+Warning surface/text   #FFF0D2/#744607  #3A2D18/#FFD68A  Review needed
+Error surface/text     #FDEBEC/#8B2432  #44252B/#FFC2C8  Failed or closed
+Info surface/text      #E7EFFF/#214691  #28364E/#BFD2FF  Guidance
+
+Typography: Inter Latin + Noto Sans Devanagari for Hindi. Body 16px/1.5; metadata 14px with adequate line height; job titles 18–20px; page H1 28–36px. Use tabular numbers for pay and analytics. Spacing tokens 4, 8, 12, 16, 24, 32, 48. Module padding 16 mobile, 24 desktop. Radius 10 for controls and 16 for cards. Keep filter controls accessible from first viewport with a mobile drawer and desktop side rail. Use progressive disclosure in apply, job wizard and verification.
+
+Accessibility: target WCAG 2.2 AA. Test component-state contrast 4.5:1 for normal text and 3:1 for large text and meaningful controls. Render status text and icons alongside color. Use 44px touch targets as design baseline, keyboard-visible focus, semantic landmarks, screen-reader announcement of status changes, reduced motion, responsive Hindi labels, and fully accessible list/table alternatives for boards. UI testing must verify disabled, hover, error and focus states.
+
+11. TRUST, PRIVACY, BILLING AND OPERATIONS
+
+- Business verification may use approved verification vendors, domain control and authorized reviewer checks. Display specific verification type and date. Avoid collecting candidate identity documents at initial application unless genuinely required and properly authorized. Keep employer and job verification separate.
+- Encrypt in transit and at rest. Use private object storage, scanning/quarantine before file access, short-lived file URLs with authorization, redacted logs and least-privilege admin roles. Rotate secrets and credentials. No raw resumes in analytics, notifications or public indexes.
+- Rate-limit OTP, invites, messaging and exports. Allow block/report from listings and chats. Prevent automated spam with quotas and detection signals. Add signals for advance fees, impersonation, duplicate listings and unusual recruiter activity. Route ambiguous cases to trained moderation with appeals.
+- Build configurable data-retention schedules, candidate access/export/deletion, auditable purpose and consent records, and processor access controls. Validate Indian privacy and hiring requirements with counsel before production. Review actual notification consent and vendor terms before enabling external messaging.
+- Monetization: free job discovery and application. Employer plans for active listings, team seats, consent-based talent sourcing and extra campaign usage. Paid promotions explicitly labeled. Capture recruiter payments through a hosted gateway. Verify signed provider events before granting entitlements, reconcile captures/refunds and issue invoices. Keep plan versions and credit ledger immutable. Pricing requires launch validation.
+- Reliability: queue for alerts, resume parsing, search sync, verification callbacks and webhooks. Dead-letter queues, replay tooling and delivery dashboards. Define SLOs with pilot data. Baseline internal targets: p95 search API <= 500 ms at agreed load, daily restore-verified backups, and zero duplicate apply/credit grants under retries. Alert on stale index, webhook delay, failures and cross-tenant authorization denials.
+- Product analytics: consent-aware events for search, detail view, apply started/submitted, recruiter first response, shortlist, interview booked/attended, offer and confirmed hire. Use role/city cohorts. Track recruiter response within 48h, applicant-to-interview rate, interview show rate, fraud reports per active posting and successful hires per active job. Store the denominator and window for every metric.
+
+12. TECHNICAL ARCHITECTURE AND BUILD ORDER
+
+Suggested stack: Next.js + TypeScript public and recruiter web, Flutter candidate app after responsive web pilot, NestJS Node.js modular API, PostgreSQL/PostGIS primary data, Redis for throttling/cache, background workers with an outbox, and private S3-compatible storage. Search starts in Postgres. Integrate email, SMS, payment, maps and verification through vendor adapters. Choose concrete vendor after access, terms and pricing review. Keep admin separate by route and permission policy. Version all APIs, events, plans and meaningful user-facing terms.
+
+Module boundaries: Auth/Accounts, Candidate, Organizations, Jobs, Discovery, Applications, Interviews/Offers, Messaging, Trust, Billing, Analytics, Integrations. Keep PostgreSQL authoritative. Index and analytics are projections. Separate staging environments and vendor accounts. CI runs migrations, API/integration tests, accessibility checks and tenant isolation tests; deploy DB changes additively where possible.
+
+Phase 1 / Sellable marketplace: zones and taxonomy, candidate profile, verified employers, listing lifecycle, search and locality, Terms Card, applications, recruiter pipeline, basic interview slots, in-app alerts, moderation, SEO and dashboard metrics.
+Phase 2 / Repeatable hiring: talent search with opt-in, messages and contact controls, regional templates, commute estimates, resume parsing, walk-in pass and billing entitlements.
+Phase 3 / Enterprise: branch and agency grants at scale, campaigns and bulk workflows, SSO, integration webhooks, external ATS connectors, advanced analytics, OpenSearch if warranted, and employer-brand pages. Protect phase 1 by introducing integration rate limits and per-tenant controls early.
+
+Release acceptance scenarios:
+1. Candidate can find a bilingual listing, read terms, apply without resume where allowed and see confirmation.
+2. Concurrent applies/retries create one application and one notification. A stale job version prompts review. Expiry blocks applying before index removal finishes.
+3. Recruiter cannot see another org's applicants, or contact candidates after revoke. Agency cross-client access is denied.
+4. Material job-term changes create a new version with candidate-visible diff. Original application retains the applied version.
+5. Slot capacity holds under concurrency. Reschedule frees the original slot. Wrong or expired check-in code cannot check in.
+6. Replayed or out-of-order payment events never duplicate entitlements. Refund is reconciled with invoice and quota policy.
+7. Suspended jobs disappear from discovery and direct apply. Sensitive files remain private and previously issued download links expire promptly.
+8. Hindi UI, keyboard navigation, screen reader status announcement, small viewports and dark/light themes pass QA.
+9. Weekly funnel report ties submitted applications, interviews and hires back to authoritative state transitions.
+10. Deletion and opt-out disable discovery promptly, with retention and audit handled by the approved lifecycle.
+
+13. SOURCE REGISTER
+
+[1] Naukri Resdex product page
+https://www.naukri.com/recruit/resume-database-access-resdex
+[2] Naukri recruiter guide to Resdex
+https://www.naukri.com/blog/recruiter-resdex/
+[3] Naukri by Info Edge, Google Play app listing
+https://play.google.com/store/apps/details?id=naukriApp.appModules.login
+[4] Google Play editorial on Naukri app functions
+https://play.google.com/store/apps/editorial?gl=IN&hl=en&id=mc_republic_day_2022_naukri_fcp
+[5] Job Hai public candidate product overview
+https://www.jobhai.com/about-us
+[6] Job Hai recruiter FAQ
+https://employer.jobhai.com/hire/recruiter-faqs?eventSource=nav
+[7] WorkIndia official Google Play app listing
+https://play.google.com/store/apps/details?id=in.workindia.nileshdungarwal.workindiaandroid
+[8] WorkIndia employer workflow
+https://www.workindia.in/how-we-work/
+[9] WorkIndia candidate search
+https://www.workindia.in/candidates/
+[10] WorkIndia employer registration guide
+https://www.workindia.in/faq-help/q/how-to-get-registered-in-workindia/
+[11] Google Search Central JobPosting documentation
+https://developers.google.com/search/docs/appearance/structured-data/job-posting
+[12] Google Search Central Indexing API quickstart
+https://developers.google.com/search/apis/indexing-api/v3/quickstart
+
+END OF SPECIFICATION

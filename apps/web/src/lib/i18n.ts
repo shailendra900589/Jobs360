@@ -1,0 +1,242 @@
+export type Locale = 'en' | 'hi';
+
+export const dict = {
+  en: {
+    brand: 'KaamSetu',
+    tagline: 'See real job terms, check commute & shift fit, and know what happens after you apply.',
+    navJobs: 'Find Jobs',
+    navCandidate: 'Candidate Hub',
+    navEmployer: 'Employer Portal',
+    navAdmin: 'Admin Console',
+    navLogin: 'Sign In',
+    navLogout: 'Sign Out',
+    searchPlaceholder: 'Search role, skill, or Hindi term (e.g. telecaller, टेलीकॉलर, warehouse)...',
+    cityAll: 'All Cities',
+    searchBtn: 'Search Jobs',
+    verifiedEmployer: 'Verified Employer',
+    employerDeclaredPay: 'Employer-declared fixed pay',
+    resumeOptional: 'No resume needed',
+    resumeRequired: 'Resume required',
+    sponsored: 'Sponsored',
+    viewDetails: 'View Terms & Apply',
+    applyNow: 'Apply Now',
+    applied: 'Applied',
+    expiredClosed: 'Expired / Closed',
+    saveJob: 'Save',
+    saved: 'Saved',
+    termsCardTitle: 'Job Terms Card',
+    fixedPay: 'Fixed Pay',
+    payBasis: 'Pay Basis',
+    incentives: 'Incentives (Separate)',
+    shift: 'Shift & Hours',
+    weeklyOffs: 'Weekly Offs',
+    workMode: 'Work Mode',
+    openings: 'Openings',
+    travel: 'Travel',
+    commuteTitle: 'Commute & Shift Fit',
+    fitTitle: 'Why This Job Fits',
+    freshnessLabel: 'Last reconfirmed',
+    zeroFeeBanner: 'Zero Fee Guarantee: Employers on KaamSetu are strictly prohibited from charging application, interview, or joining fees.',
+    filters: 'Filters',
+    sortBy: 'Sort by',
+    sortRelevance: 'Best Fit',
+    sortFreshness: 'Recently Confirmed',
+    sortPay: 'Highest Fixed Pay',
+    sortDistance: 'Nearest Locality',
+    verifiedOnly: 'Verified employers only',
+    noResumeOnly: 'No resume required',
+    compareJobs: 'Compare Jobs',
+    heroTitle: 'Transparent local & professional jobs across India',
+    heroSub: 'Real fixed salary upfront, commute estimate before applying, and live application status updates.',
+    forEmployersTitle: 'Hiring for your company or agency?',
+    forEmployersCta: 'Set Up Employer Account',
+    monthly: '/month',
+    annual: '/year',
+    daily: '/day',
+    hourly: '/hour',
+    demoNotice: 'Local Demo Mode: Clearly labeled demo adapters are active for OTP, payments, masked calls, and resume parsing.',
+    // V2.1 Joining, Retention & Outcomes
+    joiningPlanTitle: 'Joining Plan',
+    joiningQueueTitle: 'Joining Queue',
+    hiringOutcomesTitle: 'Employer Hiring Outcomes Dashboard',
+    offerAcceptedMetric: 'Offer Accepted',
+    verifiedJoinedMetric: 'Verified Joined',
+    day7RetentionMetric: 'Day 7 Retention',
+    day30RetainedMetric: 'Day 30 Retained',
+    followupCoverageLabel: 'Follow-up Coverage',
+    metricDefinitionsTitle: 'Metric Definitions & Denominators',
+    confirmJoiningBtn: 'Confirm Joining',
+    proposeDateBtn: 'Request Date Change',
+    reportIssueBtn: 'Report Issue / Discrepancy',
+    reportDidNotStartBtn: 'Report Did Not Start',
+    bucketUpcoming: 'Upcoming',
+    bucketAtRisk: 'At Risk',
+    bucketPendingConfirm: 'Pending Confirmation',
+    bucketDisputed: 'Disputed',
+    bucketCompleted: 'Completed',
+    retentionCheckinsTitle: 'Retention Check-ins (Day 7 & Day 30)',
+    markActiveBtn: 'Active in Role',
+    markLeftBtn: 'Left Role',
+    // V2.2 Hiring campaigns
+    controlTowerTab: 'Control Tower',
+    controlTowerTitle: 'Hiring campaigns',
+    campaignSetupTitle: 'Setup & targets',
+    progressTableTitle: 'Branch × Role Progress Table',
+    actionQueueTitle: 'Recruiter SLA Action Queue',
+    approvedTargetCol: 'Approved Target',
+    verifiedJoinsCol: 'Verified Joins',
+    pendingJoinsCol: 'Pending Confirmation',
+    remainingHiresCol: 'Remaining Hires',
+    interviewSlotsCol: 'Booked / Open Slots',
+    capacityEstimateCol: 'Capacity Estimate',
+    deadlineCol: 'Deadline',
+    ownerCol: 'Responsible Recruiter',
+    estimateUnavailable: 'Estimate unavailable (insufficient history)',
+  },
+  hi: {
+    brand: 'कामसेतु (KaamSetu)',
+    tagline: 'जॉब की असली शर्तें देखें, आने-जाने और शिफ्ट का मिलान जांचें, और आवेदन के बाद हर अपडेट पाएं।',
+    navJobs: 'जॉब खोजें',
+    navCandidate: 'उम्मीदवार पोर्टल',
+    navEmployer: 'नियोक्ता पोर्टल',
+    navAdmin: 'एडमिन पैनल',
+    navLogin: 'लॉगिन करें',
+    navLogout: 'लॉगआउट',
+    searchPlaceholder: 'रोल या कौशल खोजें (जैसे टेलीकॉलर, वेयरहाउस, डिलीवरी, सॉफ्टवेयर)...',
+    cityAll: 'सभी शहर',
+    searchBtn: 'जॉब खोजें',
+    verifiedEmployer: 'सत्यापित कंपनी',
+    employerDeclaredPay: 'नियोक्ता द्वारा घोषित फिक्स्ड वेतन',
+    resumeOptional: 'रिज्यूमे ज़रूरी नहीं',
+    resumeRequired: 'रिज्यूमे आवश्यक',
+    sponsored: 'प्रायोजित',
+    viewDetails: 'शर्तें देखें और आवेदन करें',
+    applyNow: 'आवेदन करें',
+    applied: 'आवेदन किया गया',
+    expiredClosed: 'समाप्त / बंद',
+    saveJob: 'सेव करें',
+    saved: 'सेव किया गया',
+    termsCardTitle: 'जॉब की शर्तें (Terms Card)',
+    fixedPay: 'फिक्स्ड वेतन',
+    payBasis: 'वेतन आधार',
+    incentives: 'इंसेंटिव (अलग से)',
+    shift: 'शिफ्ट और समय',
+    weeklyOffs: 'साप्ताहिक अवकाश',
+    workMode: 'कार्य प्रकार',
+    openings: 'कुल पद',
+    travel: 'यात्रा विवरण',
+    commuteTitle: 'दूरी और शिफ्ट मिलान',
+    fitTitle: 'यह जॉब आपके लिए क्यों उपयुक्त है',
+    freshnessLabel: 'अंतिम पुष्टि',
+    zeroFeeBanner: 'शून्य शुल्क गारंटी: कामसेतु पर किसी भी नियोक्ता को आवेदन, इंटरव्यू या जॉइनिंग फीस मांगने की सख्त मनाही है।',
+    filters: 'फ़िल्टर',
+    sortBy: 'क्रमबद्ध करें',
+    sortRelevance: 'सर्वश्रेष्ठ मिलान',
+    sortFreshness: 'ताज़ा पुष्टि',
+    sortPay: 'अधिकतम फिक्स्ड वेतन',
+    sortDistance: 'सबसे नज़दीकी क्षेत्र',
+    verifiedOnly: 'केवल सत्यापित कंपनियां',
+    noResumeOnly: 'बिना रिज्यूमे वाली जॉब्स',
+    compareJobs: 'जॉब तुलना करें',
+    heroTitle: 'भारत में पारदर्शी लोकल और प्रोफेशनल नौकरियां',
+    heroSub: 'आवेदन से पहले असली फिक्स्ड वेतन, अनुमानित दूरी और आवेदन का हर लाइव अपडेट जानें।',
+    forEmployersTitle: 'क्या आप अपनी कंपनी या एजेंसी के लिए भर्ती कर रहे हैं?',
+    forEmployersCta: 'नियोक्ता खाता शुरू करें',
+    monthly: '/माह',
+    annual: '/वर्ष',
+    daily: '/दिन',
+    hourly: '/घंटा',
+    demoNotice: 'लोकल डेमो मोड: ओटीपी, पेमेंट, मास्क्ड कॉल और रिज्यूमे पार्सिंग के लिए डेमो एडाप्टर सक्रिय हैं।',
+    // V2.1 Joining, Retention & Outcomes
+    joiningPlanTitle: 'जॉइनिंग प्लान',
+    joiningQueueTitle: 'जॉइनिंग क्यू',
+    hiringOutcomesTitle: 'नियोक्ता हायरिंग आउटकम्स डैशबोर्ड',
+    offerAcceptedMetric: 'स्वीकृत ऑफर',
+    verifiedJoinedMetric: 'सत्यापित जॉइनिंग',
+    day7RetentionMetric: 'दिन 7 रिटेंशन',
+    day30RetainedMetric: 'दिन 30 रिटेंशन',
+    followupCoverageLabel: 'फॉलो-अप कवरेज',
+    metricDefinitionsTitle: 'मेट्रिक परिभाषाएं और भाजक (Denominators)',
+    confirmJoiningBtn: 'जॉइनिंग की पुष्टि करें',
+    proposeDateBtn: 'तारीख बदलने का अनुरोध',
+    reportIssueBtn: 'समस्या / विसंगति रिपोर्ट करें',
+    reportDidNotStartBtn: 'जॉइन नहीं किया रिपोर्ट करें',
+    bucketUpcoming: 'आगामी',
+    bucketAtRisk: 'जोखिम में',
+    bucketPendingConfirm: 'पुष्टि लंबित',
+    bucketDisputed: 'विवादित',
+    bucketCompleted: 'पूर्ण',
+    retentionCheckinsTitle: 'रिटेंशन चेक-इन (दिन 7 और दिन 30)',
+    markActiveBtn: 'नौकरी में सक्रिय (ACTIVE)',
+    markLeftBtn: 'नौकरी छोड़ दी (LEFT)',
+    // V2.2 Hiring campaigns
+    controlTowerTab: 'कंट्रोल टावर',
+    controlTowerTitle: 'भर्ती अभियान',
+    campaignSetupTitle: 'सेटअप और लक्ष्य',
+    progressTableTitle: 'ब्रांच × रोल प्रगति तालिका',
+    actionQueueTitle: 'रिक्रूटर SLA एक्शन क्यू',
+    approvedTargetCol: 'स्वीकृत लक्ष्य',
+    verifiedJoinsCol: 'सत्यापित जॉइनिंग',
+    pendingJoinsCol: 'लंबित पुष्टि',
+    remainingHiresCol: 'शेष भर्तियां',
+    interviewSlotsCol: 'बुक / खाली स्लॉट',
+    capacityEstimateCol: 'क्षमता अनुमान',
+    deadlineCol: 'अंतिम तिथि',
+    ownerCol: 'जिम्मेदार रिक्रूटर',
+    estimateUnavailable: 'अनुमान उपलब्ध नहीं (पर्याप्त इतिहास नहीं)',
+  },
+} as const;
+
+export function confirmationLevelLabel(level: string, locale: Locale = 'en'): string {
+  const map: Record<string, { en: string; hi: string }> = {
+    UNCONFIRMED: { en: 'Unconfirmed', hi: 'अपुष्ट' },
+    SINGLE_PARTY_CONFIRMED: { en: 'Single-Party Confirmed', hi: 'एकपक्षीय पुष्टि' },
+    DUAL_CONFIRMED: { en: 'Dual-Confirmed', hi: 'दोनों पक्षों द्वारा पुष्ट' },
+    CONFLICTING: { en: 'Conflicting (In Review)', hi: 'विसंगति (समीक्षा में)' },
+    DISPUTE_RESOLVED_JOINED: { en: 'Verified via Dispute Resolution', hi: 'विवाद समाधान से सत्यापित' },
+    DISPUTE_RESOLVED_DID_NOT_START: { en: 'Resolved: Did Not Start', hi: 'समाधान: जॉइन नहीं किया' },
+  };
+  return map[level]?.[locale] || level;
+}
+
+export function lifecycleStateLabel(state: string, locale: Locale = 'en'): string {
+  const map: Record<string, { en: string; hi: string }> = {
+    PLANNED: { en: 'Planned', hi: 'निर्धारित' },
+    DATE_CHANGE_REQUESTED: { en: 'Date Change Requested', hi: 'तिथि परिवर्तन अनुरोध' },
+    JOINED: { en: 'Joined', hi: 'जॉइन किया' },
+    DID_NOT_START: { en: 'Did Not Start', hi: 'शुरू नहीं किया' },
+    DISPUTED: { en: 'Disputed', hi: 'विवादित' },
+    WITHDRAWN: { en: 'Withdrawn', hi: 'वापस लिया' },
+    CANCELLED: { en: 'Cancelled', hi: 'रद्द' },
+  };
+  return map[state]?.[locale] || state;
+}
+
+export function formatInrMinor(
+  minMinor?: number | string | null,
+  maxMinor?: number | string | null,
+  period?: string | null,
+  locale: Locale = 'en',
+): string {
+  const t = dict[locale];
+  const fmt = (val: number) =>
+    new Intl.NumberFormat('en-IN', { style: 'currency', currency: 'INR', maximumFractionDigits: 0 }).format(val / 100);
+  const periodLabel =
+    period === 'MONTHLY'
+      ? t.monthly
+      : period === 'ANNUAL'
+        ? t.annual
+        : period === 'DAILY'
+          ? t.daily
+          : period === 'HOURLY'
+            ? t.hourly
+            : '';
+
+  if (minMinor != null && maxMinor != null) {
+    return `${fmt(Number(minMinor))} – ${fmt(Number(maxMinor))}${periodLabel}`;
+  }
+  if (minMinor != null) return `${fmt(Number(minMinor))}+${periodLabel}`;
+  if (maxMinor != null) return `Up to ${fmt(Number(maxMinor))}${periodLabel}`;
+  return locale === 'hi' ? 'वेतन निर्दिष्ट नहीं' : 'Pay unspecified';
+}
+

@@ -1,0 +1,16 @@
+node_modules
+.pgdata
+.env
+apps/api/dist
+apps/api/uploads
+apps/web/.next
+apps/web/out
+*.log
+.DS_Store
+
+.search-index-state.json
+.search-index-state.json.tmp
+
+.env.*
+!.env.example
+*.tsbuildinfo

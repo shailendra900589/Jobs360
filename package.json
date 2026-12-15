@@ -1,0 +1,27 @@
+{
+  "name": "kaamsetu-job-portal",
+  "version": "1.0.0",
+  "private": true,
+  "description": "KaamSetu — India-first hiring marketplace (Next.js + NestJS + PostgreSQL)",
+  "workspaces": [
+    "apps/api",
+    "apps/web"
+  ],
+  "scripts": {
+    "db:start": "node scripts/local-postgres.mjs",
+    "db:migrate": "npm --workspace=apps/api run db:migrate",
+    "search:sync": "node --env-file-if-exists=.env scripts/search-index.mjs",
+    "db:seed": "npm --workspace=apps/api run db:seed",
+    "db:verify-backup": "node scripts/backup-restore-verify.mjs",
+    "db:clean-test-artifacts": "node scripts/clean-test-artifacts.mjs",
+    "dev:api": "npm --workspace=apps/api run start:dev",
+    "dev:web": "npm --workspace=apps/web run dev",
+    "build": "npm --workspace=apps/api run build && npm --workspace=apps/web run build",
+    "test": "node scripts/run-api-tests.mjs"
+  },
+  "devDependencies": {
+    "embedded-postgres": "18.7.0-beta.19",
+    "typescript": "^5.7.3"
+  }
+}
+
