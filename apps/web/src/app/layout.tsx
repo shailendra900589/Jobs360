@@ -5,6 +5,7 @@ import './globals.css';
 import { AppProvider } from '@/lib/auth-context';
 import { Navbar } from '@/components/Navbar';
 import { Footer } from '@/components/Footer';
+import { ScrollReveal } from '@/components/ScrollReveal';
 
 const dmSans = DM_Sans({
   subsets: ['latin'],
@@ -30,6 +31,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="en" className={`${dmSans.variable} ${devanagari.variable}`}>
       <body className="min-h-screen flex flex-col">
         <AppProvider>
+          <ScrollReveal />
           <a
             href="#main-content"
             className="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-50 btn-primary"

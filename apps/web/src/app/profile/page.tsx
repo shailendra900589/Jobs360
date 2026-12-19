@@ -36,17 +36,17 @@ export default function UniversalProfilePage() {
 
   return (
     <div className="market-wrap py-8 space-y-6">
-      {/* Premium Page Header Banner */}
-      <div className="no-print workspace-banner workspace-heading flex flex-col lg:flex-row lg:items-center justify-between gap-5">
-        <div className="space-y-1.5">
-          <h1 className="workspace-title">
-            {isCandidate ? (hi ? 'प्रोफ़ाइल और रिज़्यूमे' : 'Profile & resume') : (hi ? 'मेरी प्रोफ़ाइल' : 'My profile')}
-          </h1>
+      {isCandidate && (
+        <div className="no-print workspace-banner workspace-heading flex flex-col lg:flex-row lg:items-center justify-between gap-5">
+          <div className="space-y-1.5">
+            <h1 className="workspace-title">
+              {hi ? 'प्रोफ़ाइल और रिज़्यूमे' : 'Profile & resume'}
+            </h1>
+          </div>
         </div>
+      )}
 
-      </div>
-
-      {!isCandidate ? <UniversalProfileEditor /> : (
+      {!isCandidate ? <UniversalProfileEditor pageTitle={hi ? 'मेरी प्रोफ़ाइल' : 'My profile'} /> : (
       <WorkspaceLayout label={hi ? 'प्रोफ़ाइल के अनुभाग' : 'Profile sections'} active={activeTab} onSelect={setActiveTab} groups={[{
         items: [
           { id: 'edit', label: hi ? 'प्रोफ़ाइल संपादित करें' : 'Edit profile', icon: User },

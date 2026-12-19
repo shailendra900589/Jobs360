@@ -53,6 +53,7 @@ export interface ProfileSnapshot {
 }
 
 interface Props {
+  pageTitle?: string;
   onProfileSaved?: (snapshot: ProfileSnapshot) => void;
   onOpenResumeBuilder?: () => void;
 }
@@ -61,7 +62,7 @@ const EDU_LEVELS = ['10th', '12th', 'Diploma / ITI', 'Graduate', 'Postgraduate',
 const WORK_MODES = ['ON_SITE', 'HYBRID', 'REMOTE'];
 const SHIFTS = ['DAY', 'ROTATIONAL', 'NIGHT'];
 
-export function UniversalProfileEditor({ onProfileSaved, onOpenResumeBuilder }: Props) {
+export function UniversalProfileEditor({ pageTitle, onProfileSaved, onOpenResumeBuilder }: Props) {
   const { me, locale, setLocale, refreshMe, announce } = useApp();
 
   const [loadingData, setLoadingData] = useState(true);
@@ -433,26 +434,24 @@ export function UniversalProfileEditor({ onProfileSaved, onOpenResumeBuilder }: 
     );
   }
 
-  const roleBadges = [
-    me?.user?.platform_role && me.user.platform_role !== 'USER' ? me.user.platform_role : (role === 'employer' ? 'EMPLOYER' : 'CANDIDATE'),
-    ...(me?.organizations || []).map((m) => `${m.display_name} (${(m.roles || []).join(', ')})`),
-  ];
+  const roleBadge = me?.user?.platform_role && me.user.platform_role !== 'USER'
+    ? me.user.platform_role
+    : role === 'employer' ? 'EMPLOYER' : 'CANDIDATE';
 
   return (
     <div className="space-y-6">
       {/* Header Banner with Role Info & Completeness */}
-      <div className="card p-5 flex flex-wrap items-center justify-between gap-4">
+      <div className="card p-5 md:p-6 flex flex-wrap items-center justify-between gap-4 border-l-4 border-l-[var(--primary)]">
         <div className="space-y-1">
+          {pageTitle && <h1 className="workspace-title mb-3">{pageTitle}</h1>}
           <div className="flex flex-wrap items-center gap-2">
             <h2 className="text-xl font-bold flex items-center gap-2">
               <User className="w-5 h-5 text-[var(--primary)]" />
               {displayName || (locale === 'hi' ? 'मेरी प्रोफ़ाइल' : 'My Profile')}
             </h2>
-            {roleBadges.map((b, i) => (
-              <span key={i} className="chip-info text-xs font-semibold px-2.5 py-1 rounded-full">
-                {b}
-              </span>
-            ))}
+            <span className="chip-info text-xs font-semibold px-2.5 py-1 rounded-full">
+              {roleBadge}
+            </span>
           </div>
           <p className="text-xs text-[var(--text-secondary)]">
             {me?.identities?.map((id: any) => `${id.type}: ${id.display_masked}`).join(' · ')}

@@ -1,8 +1,8 @@
 'use client';
 
 import { workspaceRole } from '@/lib/workspace-role';
-import { displayLabel } from '@/lib/display-label';
-import { useState } from 'react';
+import { displayCandidateName, displayLabel } from '@/lib/display-label';
+import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
 import {
@@ -28,11 +28,13 @@ export function Navbar() {
   const router = useRouter();
   const t = dict[locale];
   const [mobileOpen, setMobileOpen] = useState(false);
+  const drawerRef = useRef<HTMLElement>(null);
+  const menuTriggerRef = useRef<HTMLButtonElement>(null);
 
   const role = workspaceRole(me);
   const isAdmin = role === 'admin';
   const organization = me?.organizations[0];
-  const profileName = me?.candidate_profile?.display_name;
+  const profileName = displayCandidateName(me?.candidate_profile?.display_name);
   const displayName =
     (profileName !== 'Candidate' || (!organization && !isAdmin) ? profileName : null) ||
     displayLabel(organization?.display_name) ||
@@ -66,8 +68,11 @@ export function Navbar() {
         : 'text-[var(--text-secondary)] hover:text-[var(--text-strong)] hover:bg-[var(--surface-alt)]'
     }`;
 
+  const findJobsItem =
+    role === 'guest' || role === 'candidate'
+      ? { href: '/jobs', label: t.navJobs, icon: Search }
+      : null;
   const navItems = [
-    ...(role === 'guest' || role === 'candidate' ? [{ href: '/jobs', label: t.navJobs, icon: Search }] : []),
     ...(role === 'guest' || role === 'candidate' ? [{ href: '/candidate', label: t.navCandidate, icon: User }] : []),
     ...(role === 'guest' || role === 'employer' ? [{ href: '/employer', label: t.navEmployer, icon: Building2 }] : []),
     ...(me
@@ -82,8 +87,60 @@ export function Navbar() {
     ...(isAdmin ? [{ href: '/admin', label: t.navAdmin, icon: ShieldCheck }] : []),
   ];
 
+  useEffect(() => {
+    if (!mobileOpen) return;
+
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    const focusableSelector = 'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])';
+    const focusFirst = () => drawerRef.current?.querySelector<HTMLElement>(focusableSelector)?.focus();
+    const animationFrame = window.requestAnimationFrame(focusFirst);
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        setMobileOpen(false);
+        return;
+      }
+
+      if (event.key !== 'Tab' || !drawerRef.current) return;
+      const focusableElements = Array.from(
+        drawerRef.current.querySelectorAll<HTMLElement>(focusableSelector),
+      ).filter((element) => element.getClientRects().length > 0);
+      const first = focusableElements[0];
+      const last = focusableElements[focusableElements.length - 1];
+
+      if (!first || !last) {
+        event.preventDefault();
+        drawerRef.current.focus();
+      } else if (event.shiftKey && (document.activeElement === first || !drawerRef.current.contains(document.activeElement))) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && (document.activeElement === last || !drawerRef.current.contains(document.activeElement))) {
+        event.preventDefault();
+        first.focus();
+      }
+    };
+
+    const handleResize = () => {
+      if (window.innerWidth >= 1024) setMobileOpen(false);
+    };
+    document.addEventListener('keydown', handleKeyDown);
+    window.addEventListener('resize', handleResize);
+    return () => {
+      window.cancelAnimationFrame(animationFrame);
+      document.body.style.overflow = previousOverflow;
+      document.removeEventListener('keydown', handleKeyDown);
+      window.removeEventListener('resize', handleResize);
+      menuTriggerRef.current?.focus();
+    };
+  }, [mobileOpen]);
+
+  useEffect(() => {
+    setMobileOpen(false);
+  }, [pathname]);
+
   return (
-    <header className="sticky top-0 z-40 border-b border-[var(--border-decorative)] bg-[var(--surface)]/92 backdrop-blur-md">
+    <header className="market-site-header sticky top-0 z-40 border-b border-[var(--border-decorative)] bg-[var(--surface)]/92 lg:backdrop-blur-md">
       <div className="market-wrap market-nav h-[68px] flex items-center justify-between gap-2">
         {/* Brand + Primary Navigation */}
         <div className="flex items-center gap-6 min-w-0">
@@ -101,7 +158,7 @@ export function Navbar() {
             </div>
           </Link>
 
-          <nav aria-label="Primary Navigation" className="hidden xl:flex items-center gap-1">
+          <nav aria-label="Primary Navigation" className="hidden lg:flex items-center gap-1">
             {navItems.map((item) => {
               const Icon = item.icon;
               return (
@@ -116,6 +173,16 @@ export function Navbar() {
 
         {/* Right Controls: Language, Theme, Profile Pill, Auth */}
         <div className="market-nav-controls flex items-center gap-2 shrink-0">
+          {findJobsItem && (
+            <Link
+              href={findJobsItem.href}
+              className={`market-nav-findjobs ${navLinkClass(findJobsItem.href)}`}
+              aria-current={isActive(findJobsItem.href) ? 'page' : undefined}
+            >
+              <Search className="w-4 h-4 shrink-0" aria-hidden="true" />
+              <span>{findJobsItem.label}</span>
+            </Link>
+          )}
           {/* Compact Utility Pill Group */}
           <div className="flex items-center rounded-[12px] border border-[var(--border-decorative)] bg-[var(--surface-subtle)] p-0.5">
             <button
@@ -185,11 +252,13 @@ export function Navbar() {
 
           {/* Mobile Drawer Trigger */}
           <button
+            ref={menuTriggerRef}
             type="button"
             onClick={() => setMobileOpen((v) => !v)}
-            className="xl:hidden w-[40px] h-[40px] rounded-[11px] border border-[var(--border-decorative)] bg-[var(--surface)] text-[var(--text-strong)] inline-flex items-center justify-center cursor-pointer"
+            className="lg:hidden w-[40px] h-[40px] rounded-[11px] border border-[var(--border-decorative)] bg-[var(--surface)] text-[var(--text-strong)] inline-flex items-center justify-center cursor-pointer"
             aria-label={mobileOpen ? 'Close menu' : 'Open menu'}
             aria-expanded={mobileOpen}
+            aria-controls="mobile-navigation"
           >
             {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
           </button>
@@ -198,39 +267,75 @@ export function Navbar() {
 
       {/* Responsive Mobile Navigation Drawer */}
       {mobileOpen && (
-        <nav
-          aria-label="Mobile Navigation"
-          className="xl:hidden border-t border-[var(--border-decorative)] bg-[var(--surface)] px-4 py-3 space-y-1.5 shadow-md"
-        >
-          {navItems.map((item) => {
-            const Icon = item.icon;
-            return (
-              <Link
-                key={item.href}
-                href={item.href}
-                onClick={() => setMobileOpen(false)} aria-current={isActive(item.href) ? 'page' : undefined}
-                className={`${navLinkClass(item.href)} w-full justify-start`}
+        <>
+          <button
+            type="button"
+            className="market-mobile-drawer-backdrop"
+            aria-label={locale === 'hi' ? 'मेन्यू बंद करें' : 'Close navigation menu'}
+            aria-hidden="true"
+            onClick={() => setMobileOpen(false)}
+            tabIndex={-1}
+          />
+          <aside
+            ref={drawerRef}
+            id="mobile-navigation"
+            role="dialog"
+            aria-modal="true"
+            aria-label={locale === 'hi' ? 'मोबाइल नेविगेशन' : 'Mobile navigation'}
+            tabIndex={-1}
+            className="market-mobile-drawer"
+          >
+            <div className="market-mobile-drawer-header">
+              <span>{locale === 'hi' ? 'त्वरित कार्रवाइयाँ' : 'Quick actions'}</span>
+            </div>
+            <nav aria-label="Mobile Navigation" className="market-mobile-drawer-links">
+              {findJobsItem && (
+                <Link
+                  href={findJobsItem.href}
+                  onClick={() => setMobileOpen(false)}
+                  aria-current={isActive(findJobsItem.href) ? 'page' : undefined}
+                  className={`${navLinkClass(findJobsItem.href)} w-full justify-start`}
+                >
+                  <Search className="w-4 h-4 shrink-0" aria-hidden="true" />
+                  <span>{findJobsItem.label}</span>
+                </Link>
+              )}
+              {navItems.map((item) => {
+                const Icon = item.icon;
+                return (
+                  <Link
+                    key={item.href}
+                    href={item.href}
+                    onClick={() => setMobileOpen(false)}
+                    aria-current={isActive(item.href) ? 'page' : undefined}
+                    className={`${navLinkClass(item.href)} w-full justify-start`}
+                  >
+                    <Icon className="w-4 h-4 shrink-0" aria-hidden="true" />
+                    <span>{item.label}</span>
+                  </Link>
+                );
+              })}
+            </nav>
+            {me && (
+              <button
+                type="button"
+                onClick={async () => {
+                  setMobileOpen(false);
+                  await logout();
+                  router.push('/');
+                }}
+                className="market-mobile-drawer-logout"
               >
-                <Icon className="w-4 h-4 shrink-0" aria-hidden="true" />
-                <span>{item.label}</span>
-              </Link>
-            );
-          })}
-          {me && (
-            <button
-              type="button"
-              onClick={async () => {
-                setMobileOpen(false);
-                await logout();
-                router.push('/');
-              }}
-              className="w-full px-3.5 py-2.5 rounded-[11px] text-sm font-semibold text-[var(--error-text)] bg-[var(--error-surface)] inline-flex items-center gap-2 cursor-pointer"
-            >
-              <LogOut className="w-4 h-4" aria-hidden="true" />
-              <span>{t.navLogout}</span>
-            </button>
-          )}
-        </nav>
+                <LogOut className="w-4 h-4" aria-hidden="true" />
+                <span>{t.navLogout}</span>
+              </button>
+            )}
+            <div className="market-mobile-drawer-footer">
+              <Waypoints size={17} aria-hidden="true" />
+              <span>{locale === 'hi' ? 'कामसेतु · सत्यापित रोज़गार' : 'KaamSetu · Verified Hiring'}</span>
+            </div>
+          </aside>
+        </>
       )}
     </header>
   );

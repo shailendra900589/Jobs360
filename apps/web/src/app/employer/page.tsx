@@ -626,7 +626,7 @@ export default function EmployerPortalPage() {
 
   if (loading) return <div className="max-w-7xl mx-auto p-6">Loading Employer Portal...</div>;
   if (!me) {
-    return <PageMessage icon={<Building2 size={22} />}
+    return <PageMessage centered illustration="employer"
       title={locale === 'hi' ? 'भर्ती कार्यक्षेत्र' : 'Hiring workspace'}
       description={locale === 'hi' ? 'अपनी संस्था सेट अप करने, नौकरियाँ पोस्ट करने और इंटरव्यू तय करने के लिए साइन इन करें।' : 'Sign in to set up your organization, post jobs and schedule interviews.'}
       action={{ href: '/login?intent=hiring', label: locale === 'hi' ? 'साइन इन करें' : 'Sign in' }}
@@ -634,7 +634,7 @@ export default function EmployerPortalPage() {
   }
 
   if (workspaceRole(me) === 'admin' || (workspaceRole(me) === 'candidate' && !setupRequested)) {
-    return <PageMessage icon={<Building2 size={22} />}
+    return <PageMessage centered illustration="employer"
       title={locale === 'hi' ? 'भर्ती कार्यक्षेत्र' : 'Hiring workspace'}
       description={locale === 'hi' ? 'यह कार्यक्षेत्र नियोक्ता खातों के लिए है।' : 'This workspace is for employer and agency accounts.'}
       action={{ href: workspacePath(me), label: locale === 'hi' ? 'मेरा कार्यक्षेत्र' : 'My workspace' }}

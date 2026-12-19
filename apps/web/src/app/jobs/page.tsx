@@ -347,6 +347,8 @@ function JobsSearchInner() {
                   key={job.id}
                   job={job}
                   locale={locale}
+                  variant="featured"
+                  showPayTag
                   onCompareToggle={toggleCompare}
                   isCompared={compareList.some((j) => j.id === job.id)}
                 />

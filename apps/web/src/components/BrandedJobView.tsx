@@ -117,18 +117,6 @@ export function BrandedJobView({
             </div>
 
             <div className="min-w-0 flex-1 space-y-2">
-              <div className="flex flex-wrap items-center gap-2">
-                {job.hiring_org_status === 'VERIFIED' && (
-                  <VerifiedBadge label={t.verifiedEmployer} scope={job.hiring_org_verification_scope} />
-              )}
-                {job.last_reconfirmed_at && (
-                  <span className="text-xs text-[var(--text-secondary)] inline-flex items-center gap-1">
-                    <RefreshCw className="w-3.5 h-3.5" aria-hidden="true" />
-                    {t.freshnessLabel}: {new Date(job.last_reconfirmed_at).toLocaleDateString('en-IN')}
-                  </span>
-                )}
-              </div>
-
               {isPreview ? (
                 <h2 className="text-2xl sm:text-[32px] font-bold leading-tight text-[var(--text-strong)]">
                   {title || 'Untitled Job Draft'}
@@ -149,6 +137,15 @@ export function BrandedJobView({
                   >
                     {displayLabel(job.hiring_org_name)}
                   </Link>
+                )}
+                {job.hiring_org_status === 'VERIFIED' && (
+                  <VerifiedBadge label={t.verifiedEmployer} scope={job.hiring_org_verification_scope} />
+                )}
+                {job.last_reconfirmed_at && (
+                  <span className="job-detail-freshness">
+                    <RefreshCw className="w-3.5 h-3.5" aria-hidden="true" />
+                    {t.freshnessLabel}: {new Date(job.last_reconfirmed_at).toLocaleDateString(locale === 'hi' ? 'hi-IN' : 'en-IN')}
+                  </span>
                 )}
                 {job.posted_by_agency && (
                   <span className="text-xs px-2 py-0.5 rounded bg-[var(--surface-alt)] border border-[var(--border-decorative)]">

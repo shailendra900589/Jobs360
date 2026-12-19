@@ -14,6 +14,7 @@ import {
   Flag,
   MapPin,
   RefreshCw,
+  Users,
 } from 'lucide-react';
 import { useApp } from '@/lib/auth-context';
 import { dict, formatInrMinor } from '@/lib/i18n';
@@ -37,6 +38,28 @@ export function JobDetailClient({ initialData }: { initialData: any }) {
   const [reportDetails, setReportDetails] = useState('');
 
   const job = data.job;
+  const companyInitials = String(job.hiring_org_name || 'K')
+    .replace(/\[DEMO\]/gi, '')
+    .trim()
+    .split(/\s+/)
+    .slice(0, 2)
+    .map((word: string) => word[0]?.toUpperCase() || '')
+    .join('');
+  const minExperience = Number(job.min_exp_months || 0);
+  const maxExperience = Number(job.max_exp_months || 0);
+  const formatExperience = (months: number) => {
+    const years = Math.floor(months / 12);
+    const remainingMonths = months % 12;
+    return [
+      ...(years ? [`${years} ${locale === 'hi' ? 'वर्ष' : years === 1 ? 'year' : 'years'}`] : []),
+      ...(remainingMonths ? [`${remainingMonths} ${locale === 'hi' ? 'महीने' : 'months'}`] : []),
+    ].join(' ');
+  };
+  const experienceLabel = minExperience === 0
+    ? maxExperience === 0
+      ? (locale === 'hi' ? 'फ्रेशर' : 'Fresher')
+      : `${locale === 'hi' ? 'फ्रेशर' : 'Fresher'} – ${formatExperience(maxExperience)}`
+    : `${formatExperience(minExperience)}${maxExperience ? ` – ${formatExperience(maxExperience)}` : '+'}`;
 
   useEffect(() => {
     if (!me) return;
@@ -302,7 +325,7 @@ export function JobDetailClient({ initialData }: { initialData: any }) {
   );
 
   return (
-    <div className="market-wrap py-6 sm:py-8 space-y-5">
+    <div className="market-wrap public-job-detail py-6 sm:py-8 space-y-5">
       <div className="flex flex-wrap items-center justify-between gap-2 text-sm">
         <Link href="/jobs" className="text-[var(--primary)] font-semibold hover:underline">
           ← {locale === 'hi' ? 'सभी नौकरियों पर वापस जाएं' : 'Back to Jobs'}
@@ -357,34 +380,66 @@ export function JobDetailClient({ initialData }: { initialData: any }) {
       ) : (
         <>
           {/* Legacy / Unbranded Header Card */}
-          <section className="card listing-header p-5 sm:p-8 space-y-3">
-            <div className="flex flex-wrap items-center gap-2">
-              {job.hiring_org_status === 'VERIFIED' && (
-                <VerifiedBadge label={t.verifiedEmployer} scope={job.hiring_org_verification_scope} />
-              )}
-              {job.last_reconfirmed_at && (
-                <span className="text-xs text-[var(--text-secondary)] inline-flex items-center gap-1">
-                  <RefreshCw className="w-3.5 h-3.5" aria-hidden="true" />
-                  {t.freshnessLabel}: {new Date(job.last_reconfirmed_at).toLocaleDateString('en-IN')}
-                </span>
-              )}
+          <section className="card listing-header job-detail-header">
+            <div className="job-detail-header-main">
+              <div className="job-detail-company-mark" aria-hidden="true">{companyInitials}</div>
+              <div className="job-detail-title-wrap">
+                <h1 className="job-detail-title">{title}</h1>
+                <p className="job-detail-company">
+                  <Link href={`/companies/${job.hiring_org_slug}`} className="font-semibold text-[var(--primary)] hover:underline">
+                    {displayLabel(job.hiring_org_name)}
+                  </Link>
+                  {job.hiring_org_status === 'VERIFIED' && (
+                    <VerifiedBadge label={t.verifiedEmployer} scope={job.hiring_org_verification_scope} />
+                  )}
+                  {job.last_reconfirmed_at && (
+                    <span className="job-detail-freshness">
+                      <RefreshCw className="w-3.5 h-3.5" aria-hidden="true" />
+                      {t.freshnessLabel}: {new Date(job.last_reconfirmed_at).toLocaleDateString(locale === 'hi' ? 'hi-IN' : 'en-IN')}
+                    </span>
+                  )}
+                  {job.posted_by_agency && (
+                    <span className="text-sm">
+                      · Agency: <strong>{displayLabel(job.posting_org_name)}</strong>
+                    </span>
+                  )}
+                </p>
+              </div>
+              <div className="job-detail-header-pay">
+                <span>{t.fixedPay}</span>
+                <strong>{formatInrMinor(job.fixed_pay_min_minor, job.fixed_pay_max_minor, job.pay_period, locale)}</strong>
+                <small>{payBasisLabel}</small>
+                {job.can_apply && !data.my_application && (
+                  <a href="#apply" className="btn-primary hidden lg:inline-flex">
+                    {t.applyNow}
+                  </a>
+                )}
+              </div>
             </div>
 
-            <h1 className="text-[28px] sm:text-[34px] font-bold leading-tight text-[var(--text-strong)]">
-              {title}
-            </h1>
-            <p className="text-base text-[var(--text-secondary)]">
-              <Link href={`/companies/${job.hiring_org_slug}`} className="font-semibold text-[var(--primary)] hover:underline">
-                {displayLabel(job.hiring_org_name)}
-              </Link>
-              {job.posted_by_agency && (
-                <span className="ml-2 text-sm">
-                  · Agency: <strong>{displayLabel(job.posting_org_name)}</strong>
-                </span>
+            <div className="job-detail-facts" aria-label="Job highlights">
+              {data.sites?.[0] && (
+                <div className="job-detail-fact">
+                  <MapPin aria-hidden="true" />
+                  <span><small>{locale === 'hi' ? 'लोकेशन' : 'Location'}</small><strong>{data.sites[0].locality_name}, {data.sites[0].city_name}</strong></span>
+                </div>
               )}
-            </p>
+              <div className="job-detail-fact">
+                <Clock aria-hidden="true" />
+                <span><small>{t.shift}</small><strong>{job.shift_details || 'Not specified'}</strong></span>
+              </div>
+              <div className="job-detail-fact">
+                <Briefcase aria-hidden="true" />
+                <span><small>{locale === 'hi' ? 'अनुभव' : 'Experience'}</small><strong>{experienceLabel}</strong></span>
+              </div>
+              <div className="job-detail-fact">
+                <Users aria-hidden="true" />
+                <span><small>{t.openings}</small><strong>{job.openings} {locale === 'hi' ? 'पद' : 'openings'}</strong></span>
+              </div>
+            </div>
+
             {job.can_apply && !data.my_application && (
-              <a href="#apply" className="btn-primary lg:hidden">
+              <a href="#apply" className="btn-primary job-detail-mobile-apply lg:hidden">
                 {t.applyNow}
               </a>
             )}
@@ -392,7 +447,7 @@ export function JobDetailClient({ initialData }: { initialData: any }) {
 
           <div className="public-detail-layout">
             <div className="public-detail-main">
-              <section aria-labelledby="terms-heading" className="card terms-panel p-5 sm:p-8 space-y-4">
+              <section aria-labelledby="terms-heading" className="card terms-panel job-detail-section p-5 sm:p-8 space-y-4">
                 <div className="flex items-center justify-between flex-wrap gap-2">
                   <h2 id="terms-heading" className="text-xl font-bold text-[var(--text-strong)]">
                     {t.termsCardTitle}
@@ -471,7 +526,7 @@ export function JobDetailClient({ initialData }: { initialData: any }) {
               </section>
 
               {/* Description & Skills */}
-              <section className="card p-6 space-y-4">
+              <section className="card job-detail-section p-6 space-y-4">
                 <h2 className="text-xl font-bold">Role Overview</h2>
                 <p className="whitespace-pre-line text-[var(--text-strong)]">{description}</p>
 
@@ -512,7 +567,7 @@ export function JobDetailClient({ initialData }: { initialData: any }) {
 
               {/* Related Open Roles from Same Hiring Company */}
               {(data.related_jobs || []).length > 0 && (
-                <section aria-labelledby="legacy-related-roles" className="card p-6 space-y-3">
+                <section aria-labelledby="legacy-related-roles" className="card job-detail-section p-6 space-y-3">
                   <h2 id="legacy-related-roles" className="text-lg font-bold flex items-center gap-2">
                     <Briefcase className="w-5 h-5 text-[var(--primary)]" aria-hidden="true" />
                     More open roles at {displayLabel(job.hiring_org_name)}

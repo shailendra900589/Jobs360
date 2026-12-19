@@ -1,6 +1,6 @@
 'use client';
 
-import { displayLabel } from '@/lib/display-label';
+import { displayCandidateName, displayLabel } from '@/lib/display-label';
 import { workspaceRole, workspacePath } from '@/lib/workspace-role';
 import { PageMessage } from '@/components/PageMessage';
 import { WorkspaceLayout } from '@/components/WorkspaceLayout';
@@ -235,7 +235,9 @@ export default function CandidatePortalPage() {
 
   if (loading) return <div className="max-w-6xl mx-auto p-6">Loading Candidate Hub...</div>;
   if (!me) {
-    return <PageMessage icon={<Briefcase size={22} />}
+    return <PageMessage
+      centered
+      illustration="candidate"
       title={locale === 'hi' ? 'उम्मीदवार पोर्टल' : 'Candidate hub'}
       description={locale === 'hi' ? 'आवेदन, इंटरव्यू और रिक्रूटर संदेश देखने के लिए साइन इन करें।' : 'Sign in to track applications, check interview passes and respond to recruiters.'}
       action={{ href: '/login', label: dict[locale].navLogin }}
@@ -243,7 +245,7 @@ export default function CandidatePortalPage() {
   }
 
   if (role !== 'candidate') {
-    return <PageMessage icon={<Briefcase size={22} />}
+    return <PageMessage centered illustration="candidate" icon={<Briefcase size={22} />}
       title={locale === 'hi' ? 'उम्मीदवार कार्यक्षेत्र' : 'Candidate workspace'}
       description={locale === 'hi' ? 'यह कार्यक्षेत्र उम्मीदवार खातों के लिए है।' : 'This workspace is for candidate accounts.'}
       action={{ href: workspacePath(me), label: locale === 'hi' ? 'मेरा कार्यक्षेत्र' : 'My workspace' }}
@@ -253,12 +255,12 @@ export default function CandidatePortalPage() {
   const allLocalities = cities.flatMap((c) => (c.localities || []).map((l: any) => ({ ...l, cityName: c.name })));
 
   return (
-    <div className="market-wrap py-8 space-y-6">
+    <div className="market-wrap py-8 space-y-6 candidate-workspace-page">
       {/* Premium Candidate Hub Header */}
       <div className="workspace-banner workspace-heading flex flex-wrap items-center justify-between gap-4">
         <div className="space-y-1">
           <h1 className="workspace-title">
-            {locale === 'hi' ? 'उम्मीदवार पोर्टल' : 'Candidate Hub'} · {me.candidate_profile?.display_name || 'Candidate'}
+            {locale === 'hi' ? 'उम्मीदवार पोर्टल' : 'Candidate Hub'} · {displayCandidateName(me.candidate_profile?.display_name) || 'Candidate'}
           </h1>
         </div>
         <div className="flex flex-wrap items-center gap-2">
